@@ -1,0 +1,430 @@
+.readingDesk {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  background: var(--bg);
+  color: var(--ink);
+  display: flex;
+  flex-direction: column;
+  animation: readerEnter 0.28s ease-out;
+}
+@keyframes readerEnter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .readingDesk {
+    animation: none;
+  }
+}
+.readingBar,
+.readingBottom,
+.panelTitle,
+.markRow,
+.readingBottom form {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.readingBar,
+.readingBottom {
+  padding: 10px 2%;
+  font-size: 14px;
+  flex-wrap: wrap;
+}
+.readingBar {
+  border-bottom: 1px solid #8884;
+}
+.readingBar strong {
+  flex: 1;
+  min-width: 70px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font: italic 19px Georgia;
+}
+.readingDesk button {
+  color: inherit;
+  font: inherit;
+}
+.readingBar [aria-pressed="true"],
+.readingPanel [aria-current="true"] {
+  background: var(--ink);
+  color: var(--bg);
+}
+.readingDesk button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.readingNotice {
+  text-align: center;
+  padding: 8px;
+}
+.readingBody {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  position: relative;
+}
+.readingPanel {
+  box-sizing: border-box;
+  width: clamp(255px, 26vw, 350px);
+  background: var(--paper);
+  border-right: 1px solid #8884;
+  overflow: auto;
+  padding: 0 20px 22px;
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+.panelTitle {
+  position: sticky;
+  top: 0;
+  background: var(--paper);
+  justify-content: space-between;
+  padding: 12px 0;
+  font: 20px Georgia;
+  z-index: 1;
+}
+.panelTitle b {
+  font-weight: 400;
+}
+.readingPanel .rowLink {
+  display: block;
+  width: 100%;
+  text-align: left;
+  line-height: 1.4;
+  padding: 12px 9px;
+  border-bottom: 1px solid #8883;
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.readingPanel small {
+  display: block;
+  opacity: 0.75;
+  margin-bottom: 4px;
+}
+.readingPanel label {
+  display: block;
+  margin: 16px 0;
+}
+.readingDesk input,
+.readingDesk select {
+  box-sizing: border-box;
+  background: var(--bg);
+  color: inherit;
+  font: inherit;
+  border: 1px solid #8886;
+  padding: 9px;
+  accent-color: var(--ink);
+}
+.readingPanel input,
+.readingPanel select {
+  width: 100%;
+  margin: 7px 0;
+}
+.readingPanel .saveMark {
+  background: var(--ink);
+  color: var(--bg);
+  width: 100%;
+  margin-bottom: 12px;
+}
+.readingArea {
+  flex: 1;
+  overflow: auto;
+  min-width: 0;
+  scrollbar-gutter: stable both-edges;
+  overscroll-behavior: contain;
+  user-select: text;
+}
+.readingArea article {
+  max-width: 36em;
+  padding: 4vh 6% 12vh;
+  margin: auto;
+  overflow-wrap: anywhere;
+  user-select: text;
+}
+.readingArea article p {
+  margin: 0 0 0.95em;
+}
+.readingArea article :is(h1, h2, h3, h4, h5, h6) {
+  font-weight: 500;
+  line-height: 1.2;
+  margin: 1.4em 0 0.75em;
+}
+.readingArea article :first-child {
+  margin-top: 0;
+}
+.readingBottom {
+  position: relative;
+  border-top: 1px solid #8884;
+  justify-content: center;
+  font-variant-numeric: tabular-nums;
+  padding: 6px;
+}
+.readingBottom input {
+  width: 76px;
+  text-align: center;
+  padding: 5px;
+}
+.readingBottom progress {
+  position: absolute;
+  top: -2px;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  appearance: none;
+}
+.readingBottom progress::-webkit-progress-bar {
+  background: transparent;
+}
+.readingBottom progress::-webkit-progress-value {
+  background: var(--ink);
+}
+.pdfSheet {
+  position: relative;
+  margin: 18px auto;
+  box-shadow: 0 3px 14px #0002;
+  background: white;
+  --scale-round-x: 1px;
+  --scale-round-y: 1px;
+}
+.pdfSheet canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.folioText {
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+  line-height: 1;
+  text-size-adjust: none;
+  transform-origin: 0 0;
+  --min-font-size: 1;
+  --text-scale-factor: calc(var(--total-scale-factor) * var(--min-font-size));
+  --min-font-size-inv: calc(1 / var(--min-font-size));
+}
+.folioText :is(span, br) {
+  position: absolute;
+  white-space: pre;
+  color: transparent;
+  cursor: text;
+  user-select: text;
+  transform-origin: 0 0;
+}
+.folioText span:not(.markedContent) {
+  font-size: calc(var(--text-scale-factor) * var(--font-height, 0px));
+  transform: rotate(var(--rotate, 0deg)) scaleX(var(--scale-x, 1))
+    scale(var(--min-font-size-inv));
+}
+.folioText .markedContent {
+  display: contents;
+}
+.folioText ::selection {
+  background: #639cfa66;
+  color: transparent;
+}
+@media (max-width: 780px) {
+  .readingPanel {
+    position: absolute;
+    inset: 0 auto 0 0;
+    z-index: 3;
+    width: min(330px, 90%);
+    box-shadow: 5px 0 25px #0002;
+  }
+  .readingBar {
+    gap: 1px;
+  }
+  .readingBar button {
+    padding: 8px 6px;
+  }
+  .readingBar strong {
+    flex-basis: 70%;
+  }
+}
+::highlight(folio-yellow) {
+  background: #f9c83880;
+}
+::highlight(folio-mint) {
+  background: #37bf9680;
+}
+::highlight(folio-rose) {
+  background: #ed729980;
+}
+::highlight(folio-underline) {
+  text-decoration: underline #d18b38 2px;
+}
+::highlight(folio-strike) {
+  text-decoration: line-through #b85445 2px;
+}
+::highlight(folio-match) {
+  background: #638df477;
+}
+.pinEditor {
+  position: fixed;
+  z-index: 12;
+  background: var(--paper);
+  border: 1px solid #8885;
+  box-shadow: 0 8px 36px #0002;
+  padding: 12px;
+  width: min(300px, 82vw);
+  max-height: 78vh;
+  overflow: auto;
+}
+.pinEditor textarea {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 80px;
+  background: var(--bg);
+  color: inherit;
+  font: inherit;
+  padding: 10px;
+  border: 1px solid #8885;
+}
+.pinTools {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.pinTools button[aria-pressed="true"] {
+  outline: 2px solid currentColor;
+  outline-offset: -3px;
+}
+.pinTools .yellow {
+  color: #cc9414;
+}
+.pinTools .mint {
+  color: #27856b;
+}
+.pinTools .rose {
+  color: #d04d78;
+}
+.pinTools .underline {
+  text-decoration: underline;
+}
+.pinTools .strike {
+  text-decoration: line-through;
+}
+.readingPanel .excerpt {
+  max-height: 7em;
+  overflow: auto;
+}
+.readingBar {
+  gap: 2px;
+}
+.readingBar button {
+  padding: 8px;
+}
+.documentEditor {
+  background: var(--bg);
+  color: var(--ink);
+  width: 92vw;
+  max-width: 1380px;
+  height: 86vh;
+  box-sizing: border-box;
+  overflow: auto;
+  border: 1px solid #8886;
+  padding: 0 22px 20px;
+}
+.documentEditor::backdrop {
+  background: #14131088;
+}
+.editorTop {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  padding: 12px 0;
+  position: sticky;
+  top: 0;
+  background: var(--bg);
+  z-index: 2;
+  border-bottom: 1px solid #8884;
+}
+.editorTop strong {
+  flex: 1;
+  font: italic 21px Georgia;
+}
+.documentEditor fieldset {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+.documentEditor p {
+  line-height: 1.5;
+  color: var(--muted);
+}
+.documentEditor input:not([type="checkbox"]),
+.documentEditor select,
+.documentEditor textarea {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  color: inherit;
+  background: var(--paper);
+  border: 1px solid #8885;
+  padding: 9px;
+  margin: 8px 0;
+}
+.documentEditor .saveMark {
+  background: var(--ink);
+  color: var(--bg);
+}
+.pdfTools,
+.epubTools {
+  display: grid;
+  gap: 24px;
+  grid-template-columns: repeat(auto-fit, minmax(min(275px, 100%), 1fr));
+  padding-top: 18px;
+}
+.pdfTools > div,
+.epubTools > div {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.documentEditor textarea {
+  height: 53vh;
+  font:
+    14px/1.6 Consolas,
+    monospace;
+  resize: vertical;
+}
+.documentEditor pre {
+  white-space: pre-wrap;
+}
+.coords {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.coords label {
+  min-width: 0;
+}
+.liveText {
+  font: 17px/1.65 Georgia;
+}
+.pagePreviews {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  justify-content: center;
+}
+.pagePreviews img {
+  max-width: 100%;
+  object-fit: contain;
+}
+.readingArea article img{max-width:100%;height:auto}
+.readingArea article figure{margin-inline:0}
+.readingArea article table{border-collapse:collapse;max-width:100%;display:block;overflow:auto}
+.readingArea article :is(td,th){border:1px solid #8886;padding:.4em}
+.readingArea article blockquote{border-left:3px solid #8886;padding-left:1em;margin-inline:1em}
+.readingArea article a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+.readingArea article pre{white-space:pre-wrap}
+.inkSheet{position:relative;touch-action:none;user-select:none;cursor:crosshair}
+.inkSheet img{width:100%;display:block}
+.inkSheet svg{position:absolute;inset:0;width:100%;height:100%}
+.documentEditor summary{cursor:pointer;padding:10px 0;font-weight:600}
+.documentEditor [aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.documentEditor input[type=range]{accent-color:var(--ink)}
