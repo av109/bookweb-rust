@@ -1,8 +1,8 @@
 # Folio
 
-**A 3D desktop library for your PDF and EPUB collection.**
+Folio is a desktop library for PDFs and EPUBs. Import a book, read and annotate it, then use the editing tools when you need a separate copy.
 
-Folio turns a local folder or a set of book files into an interactive, rotatable bookshelf. Inspect a cover, open a book in the built-in reader, and keep your place, highlights, notes, bookmarks and library edits without uploading anything to a server.
+Start in `main.tsx` for the app shell. `Reader.tsx`, `Notes.tsx` and `Editor.tsx` cover the main reading and editing flows. The native Tauri project is in `src-tauri/`. [Architecture](ARCHITECTURE.md) explains how the pieces fit together.
 
 [Download the Windows x64 installer](https://github.com/av109/bookweb-rust/releases/download/v0.7.0/Folio_0.7.0_x64-setup.exe) · [Releases and SHA-256 checksums](https://github.com/av109/bookweb-rust/releases)
 
