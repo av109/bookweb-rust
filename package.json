@@ -1,0 +1,30 @@
+{
+  "name": "folio",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "vite build && node fonts.mjs",
+    "tauri": "tauri",
+    "test": "node --test pdfPreview.test.mjs search.test.mjs navigation.test.mjs pdfEdit.test.mjs",
+    "test:reader": "node tests/reader.mjs"
+  },
+  "dependencies": {
+    "@react-three/fiber": "latest",
+    "@tauri-apps/api": "latest",
+    "@tauri-apps/cli": "latest",
+    "dompurify": "^3.5.1",
+    "gsap": "latest",
+    "jszip": "^3.10.2",
+    "pdf-lib": "^1.17.1",
+    "pdfjs-dist": "latest",
+    "react": "latest",
+    "react-dom": "latest",
+    "three": "latest",
+    "vite": "latest"
+  },
+  "devDependencies": {
+    "@napi-rs/canvas": "^1.2.1",
+    "playwright-core": "^1.66.0",
+    "prettier": "^3.10.2"
+  }
+}
