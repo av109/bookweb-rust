@@ -1,12 +1,31 @@
 # Folio
 
+**A 3D desktop library for your PDF and EPUB collection.**
+
+Folio turns a local folder or a set of book files into an interactive, rotatable bookshelf. Inspect a cover, open a book in the built-in reader, and keep your place, highlights, notes, bookmarks and library edits without uploading anything to a server.
+
 [Download the Windows x64 installer](https://github.com/av109/bookweb-rust/releases/download/v0.7.0/Folio_0.7.0_x64-setup.exe) · [Releases and SHA-256 checksums](https://github.com/av109/bookweb-rust/releases)
 
-Version 0.7.0 is an unsigned preview. Read [known limitations](PROGRESS.md) before editing important documents.
+> **Preview:** Version 0.7.0 is unsigned and under active development. Read [known limitations](PROGRESS.md) before editing important documents.
 
-Windows x64 personal library, early development build. Requires an existing WebView2 runtime. Launch folio.exe directly or use the NSIS setup. No server needed.
+## Highlights
 
-Use Add folder or Add book to index local PDFs and EPUBs. Selected folders refresh automatically while the shelf is idle. Individually added files and reconnected drives are checked every minute. Use Rescan for an immediate check. Scroll or use arrow keys to browse, click to inspect, drag to rotate, then click the book again to read. Escape returns to inspection. Use arrows for pages or chapters. Remove hides all copies with identical bytes until restored. No originals are changed.
+- Browse local PDF and EPUB collections on a 3D shelf
+- Add folders or individual books; Folio detects files, moves and folder changes
+- Open books in a built-in PDF or EPUB reader
+- Search titles and authors, organize books and attach custom cover art
+- Save reading position, bookmarks, highlights, annotations and collections
+- Search OCR-recognized text and export notes as Markdown or JSON
+- Back up and restore the private library database
+- Keep documents local; no account or server is required
+
+Folio is available for Windows x64 and requires WebView2. Launch `folio.exe` directly or install it with the NSIS setup.
+
+## Using the shelf
+
+Use **Add folder** or **Add book** to index local PDFs and EPUBs. Selected folders refresh automatically while the shelf is idle. Individually added files and reconnected drives are checked every minute. Use **Rescan** for an immediate check.
+
+Scroll or use the arrow keys to browse. Click a book to inspect it, drag to rotate it, then click again to read. Press Escape to return to inspection. Use the arrow keys to move between pages or chapters. **Remove** hides every copy with identical file bytes until restored; it does not modify or delete the original book.
 
 Open Search & manage with Ctrl+F from the shelf. Search by filename, cached title or author. Show on shelf jumps to a book. Edit saves local overrides. Clear a field to revert to embedded metadata. In Edit, use Choose cover to preview a local JPEG, PNG or WebP up to 16 MiB. Save changes applies it to every identical copy. Use original restores the embedded artwork or generated cover after saving. Show in Explorer selects the current file. If a book is unavailable, use Locate file to link a byte-identical copy in the same format. Add modified editions separately. Hidden lets you restore books. Sources lets you stop tracking a folder or individual file. Removing a source leaves edits, cached previews and progress available for reimport.
 
