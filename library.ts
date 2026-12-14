@@ -1,0 +1,28 @@
+export type Volume = {
+  id: string;
+  collection: string;
+  tags: string;
+  favorite: boolean;
+  finished: boolean;
+  opened: number;
+  seconds: number;
+  path: string;
+  hidden: boolean;
+  cover_revision: string;
+  custom_title: string;
+  custom_author: string;
+  embedded_title: string;
+  embedded_author: string;
+  title: string;
+  position: number;
+  available: boolean;
+  pdf: boolean;
+  author?: string;
+  content?: string;
+  color?: string;
+  artwork?: { caption: string; year: string; mark: string };
+  thickness: number;
+};
+export const library: Volume[] = [];
+export const label = (v: Volume) => v.title;
+export const shortTitle = label;
